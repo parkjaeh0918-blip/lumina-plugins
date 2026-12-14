@@ -1,0 +1,2 @@
+# Only record normal survival play in these worlds. Never change world borders here.
+survival-worlds: [world, world_nether, world_the_end]

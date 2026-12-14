@@ -1,0 +1,7 @@
+_not-for-release/
+*.class
+*.jar
+.DS_Store
+Thumbs.db
+libs/
+out/

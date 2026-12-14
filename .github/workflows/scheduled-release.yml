@@ -1,0 +1,45 @@
+name: scheduled-release
+
+# One-time first release: 2026-12-20 12:00 KST (03:00 UTC).
+# Runs only on that date and only if the v1.0.0 tag does not exist yet.
+on:
+  schedule:
+    - cron: '0 3 20 12 *'
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_DATE: '2026-12-20'
+  RELEASE_TAG: v1.0.0
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check date and tag
+        id: gate
+        run: |
+          today="$(date -u +%F)"
+          if [ "$today" != "$RELEASE_DATE" ]; then echo "go=false" >> "$GITHUB_OUTPUT"; echo "not $RELEASE_DATE ($today)"; exit 0; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null; then echo "go=false" >> "$GITHUB_OUTPUT"; echo "$RELEASE_TAG exists"; exit 0; fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        if: steps.gate.outputs.go == 'true'
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Download libraries
+        if: steps.gate.outputs.go == 'true'
+        run: mvn -B -q -f ci/pom.xml dependency:copy-dependencies -DoutputDirectory=../libs
+      - name: Build jars
+        if: steps.gate.outputs.go == 'true'
+        run: bash build.sh libs
+      - name: Create release
+        if: steps.gate.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$RELEASE_TAG" out/*.jar --target "$GITHUB_SHA" --title "$RELEASE_TAG" --notes-file ".github/release-notes/$RELEASE_TAG.md"

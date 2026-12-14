@@ -1,0 +1,15 @@
+name: LuminaLobbyBuilder
+version: 1.2.0
+main: local.lumina.lobbybuilder.LuminaLobbyBuilder
+api-version: '26.1'
+folia-supported: true
+loadbefore: [LuminaMinigames]
+description: One-off builder for the Lumina minigame lobby plan (fills air only, undo list)
+commands:
+  lobbybuild:
+    description: check|build|undo|labels|unlabels|recheck|rebuild|restore
+    usage: /lobbybuild check|build|undo|labels|unlabels|recheck|rebuild|restore <file> <world> <x> <y> <z>
+    permission: luminalobbybuilder.admin
+permissions:
+  luminalobbybuilder.admin:
+    default: op

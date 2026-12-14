@@ -1,0 +1,10 @@
+name: LuminaTutorial
+version: 1.2.0
+main: local.lumina.tutorial.LuminaTutorial
+api-version: "26.1"
+folia-supported: true
+description: New-player tutorial corridor with a quiz; one-time removal of the lobby market lot
+commands:
+  tutorial:
+    aliases: [튜토리얼]
+    description: 튜토리얼 (다시 보기 · 건너뛰기 · 처음부터)

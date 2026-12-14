@@ -1,0 +1,42 @@
+name: release
+
+# Pushing a tag such as v1.2.0 builds every plugin and attaches the jars to a GitHub release.
+# Running it by hand (Actions > release > Run workflow) only builds and keeps the jars as a workflow artifact.
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ci/pom.xml
+      - name: Download libraries
+        run: mvn -B -q -f ci/pom.xml dependency:copy-dependencies -DoutputDirectory=../libs
+      - name: Build jars
+        run: bash build.sh libs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: out/*.jar
+      - name: Attach jars to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          notes=".github/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$notes" ]; then
+            gh release create "$GITHUB_REF_NAME" out/*.jar --title "$GITHUB_REF_NAME" --notes-file "$notes"
+          else
+            gh release create "$GITHUB_REF_NAME" out/*.jar --title "$GITHUB_REF_NAME" --generate-notes
+          fi

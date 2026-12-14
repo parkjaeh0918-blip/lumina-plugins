@@ -1,0 +1,18 @@
+# LuminaTutorial (lobby/hub). enabled=false stops sending new players in (the command still works).
+enabled: true
+world: hubworld
+# floor level of the corridor in the sky above the city (city towers reach about y 20)
+y: 100
+build-version: 5
+# one-time clean-up of the removed lobby market (lawn lot x -80..-36, z -20..3, ground block y)
+remove-market: false   # Lumina only: one-time clean-up of an old lobby area. Keep false on other servers.
+market-ground-y: -61
+# 1.2.0 first-join intro: new players fall from the sky onto the Lumina logo (built once from lumina-logo.png), then the tutorial.
+# Shown once per player (seen.txt). The logo is a floating platform at y, centred on x/z, west of the corridor.
+intro:
+  enabled: true
+  x: -75
+  y: 100
+  z: 0
+  height: 45
+  max-seconds: 20

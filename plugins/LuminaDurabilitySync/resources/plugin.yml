@@ -1,0 +1,6 @@
+name: LuminaDurabilitySync
+version: 1.0.0
+main: local.lumina.durability.DurabilitySync
+api-version: '26.1.2'
+folia-supported: true
+softdepend: [floodgate]

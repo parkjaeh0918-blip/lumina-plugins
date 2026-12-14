@@ -1,0 +1,7 @@
+dedicated-world: minigames
+return-server: hub
+max-players: 12
+countdown-seconds: 20
+round-seconds: 300
+world-lobby: null
+arenas: {}

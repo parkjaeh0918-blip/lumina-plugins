@@ -1,0 +1,15 @@
+name: LuminaMinigames
+version: 1.1.4-city-plaza
+main: local.lumina.minigames.LuminaMinigames
+api-version: '26.1'
+softdepend: [floodgate]
+commands:
+  miniservermenu:
+    aliases: [menu, 서버메뉴, 메뉴]
+    description: 야생 서버로 돌아가기
+  minigame:
+    aliases: [mg, 미니게임]
+    description: 루미나 미니게임 및 경기장 설정
+permissions:
+  lumina.minigame.admin:
+    default: op

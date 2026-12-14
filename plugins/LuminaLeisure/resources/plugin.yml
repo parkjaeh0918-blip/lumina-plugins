@@ -1,0 +1,11 @@
+name: LuminaLeisure
+version: 1.0.2
+main: local.lumina.leisure.LuminaLeisure
+api-version: '26.1'
+folia-supported: true
+softdepend: [LobbyTools, floodgate]
+commands:
+  luminafun:
+    aliases: [놀거리, 작은모험]
+    description: Optional daily challenges, collections and personal records
+    usage: /luminafun

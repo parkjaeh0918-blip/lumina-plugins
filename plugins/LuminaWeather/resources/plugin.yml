@@ -1,0 +1,5 @@
+name: LuminaWeather
+version: 1.0.0
+main: local.lumina.weather.LuminaWeather
+api-version: '26.1'
+folia-supported: true
